@@ -241,6 +241,7 @@ h1, h2, h3,
 }
 /* Profile icons sit on the same line as the Contact heading */
 .contact .profiles { position: absolute; top: .95rem; right: 1.25rem; margin: 0; }
+.contact h2 { text-decoration: none; }
 .contact p { margin: 0; }
 .contact-name { font-weight: 400; }
 .contact-email { font-size: 1rem; }
@@ -335,7 +336,25 @@ h1, h2, h3,
 /* Research page */
 
 .research-body { padding-top: 2.5rem; padding-bottom: 3rem; }
-.research-body p { max-width: 65ch; margin: 0 0 1.1rem; }
+.research-body p { margin: 0 0 1.1rem; font-size: 1.08rem; line-height: 1.75; }
+
+/* Inner pages: a short label on the left, content on the right (same column widths as the home page) */
+.side-row {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  column-gap: 4rem;
+  align-items: start;
+}
+.side-row + .side-row { margin-top: 2.5rem; }
+.side-row > h2 {
+  margin: .15rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
 
 /* Publications page */
 
@@ -353,6 +372,9 @@ h1, h2, h3,
 
 .pubs-wrap { padding-top: 2.5rem; padding-bottom: 3rem; }
 
+
+
+/* CV-style reference list: plain citations with a hanging indent */
 .pub-group + .pub-group { margin-top: 2.25rem; }
 .pub-group h2 {
   margin: 0 0 .9rem;
@@ -362,7 +384,6 @@ h1, h2, h3,
   font-weight: 700;
 }
 
-/* CV-style reference list: plain citations with a hanging indent */
 .cv-list {
   list-style: none;
   margin: 0;
@@ -394,6 +415,24 @@ h1, h2, h3,
 }
 
 /* Footer */
+
+/* Contact details in the footer of the inner pages */
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.75rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--sans);
+  color: var(--text);
+  font-size: .95rem;
+}
+.footer-contact h2 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+.footer-contact p { margin: 0; }
+.footer-contact .profiles { margin: 0 0 0 auto; }
+.site-footer#contact { padding-top: 1.75rem; scroll-margin-top: 1rem; }
 
 .site-footer {
   border-top: 1px solid var(--line);
@@ -437,6 +476,8 @@ h1, h2, h3,
 /* Profile icons sit on the same line as the Contact heading */
 .contact .profiles { position: absolute; top: .95rem; right: 1.25rem; margin: 0; }
   .tags-row { grid-template-columns: 1fr; gap: 1.75rem; }
+  .side-row { grid-template-columns: 1fr; row-gap: .9rem; }
+  .footer-contact .profiles { margin-left: 0; }
 
   .photo { max-width: 260px; }
 }
