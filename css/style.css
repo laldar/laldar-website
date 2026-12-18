@@ -1,0 +1,443 @@
+/* Lee Aldar — personal site
+   Simple, warm and friendly: plain type, the photo up front, soft natural colours. */
+
+:root {
+  --bg:      #ffffff;
+  --soft:    #eaf7f6;   /* pale aqua — welcome band */
+  --text:    #263032;
+  --muted:   #5a6869;
+  --line:    #d5ebe9;
+  --link:    #0a7f7a;   /* deep turquoise — readable for text */
+  --accent:  #14b8ae;   /* bright turquoise — logo, underline */
+  --accent-mid: #8adbd6; /* half-strength turquoise — middle logo circle */
+  --link-hover: #075e5a;
+
+  --font: Cambria, Caladea, Georgia, "Times New Roman", serif;
+  --sans: "Nunito Sans", Arial, Helvetica, sans-serif;
+  --max: 1040px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--link); }
+a:hover { color: var(--link-hover); }
+
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Sans-serif for the header, titles, headings and contact details */
+.site-header,
+h1, h2, h3,
+.role,
+.contact,
+.lately-tag,
+.lately-dots {
+  font-family: var(--sans);
+}
+
+/* Header */
+
+.site-header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+.site-name {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+/* Two overlapping circles — two groups, one shared space */
+.mark { width: 44px; height: 21px; overflow: visible; }
+.mark circle { stroke-width: 1.6; }
+.mark .c1 { fill: none; stroke: var(--text); }
+.mark .c2 { fill: var(--accent-mid); stroke: none; mix-blend-mode: multiply; }
+.mark .c3 { fill: var(--accent); stroke: none; mix-blend-mode: multiply; }
+.site-header nav { display: flex; gap: 1.75rem; }
+.site-header nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .98rem;
+}
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] { color: var(--text); }
+.site-header nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* Cover photo */
+
+.cover {
+  height: clamp(190px, 28vw, 380px);
+  overflow: hidden;
+  background: var(--soft);
+}
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+}
+
+/* Welcome */
+
+.welcome {
+  background: var(--soft);
+  padding: 3rem 0 3.25rem;
+}
+.welcome-inner {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  grid-template-areas:
+    "photo   intro"
+    "contact intro"
+    "lately  intro";
+  column-gap: 4rem;
+  row-gap: 1.75rem;
+  align-items: start;
+}
+.photo   { grid-area: photo; }
+.intro   { grid-area: intro; }
+.contact { grid-area: contact; }
+.lately  { grid-area: lately; }
+.photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+/* The right column stretches to the height of the photo + Lately column,
+   so the research interests line up with the bottom of Lately */
+.intro {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-areas:
+    "head head"
+    "bio  tags";
+  column-gap: 2.75rem;
+  align-items: start;
+}
+.intro-head {
+  grid-area: head;
+  /* gentle divider under "Hi, I'm Lee." and the title lines */
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.6rem;
+  border-bottom: 1px solid #c9e6e3;
+}
+.intro-head .role { margin-bottom: 0 !important; }
+.intro .bio  { grid-area: bio; }
+.intro .bio p:last-child { margin-bottom: 0; }
+.tags-row    { grid-area: tags; }
+.intro h1 {
+  margin: .25rem 0 .25rem;
+  font-size: clamp(2.2rem, 4.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.role {
+  margin: 0 0 2rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.intro p { margin: 0 0 1.1rem; line-height: 1.75; font-size: 1.15rem; }
+.intro .role { line-height: 1.5; margin: 0 0 1.75rem; }
+
+
+
+/* Block headings (Research interests, Contact, Lately) share one style */
+.interests h2,
+.methods h2,
+.contact h2,
+.lately h2 {
+  margin: 0 0 .75rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  /* same turquoise underline as the active tab in the menu */
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* Research interests and Methods side by side, at the bottom of the right column */
+/* Research interests above Methods, in a narrow column beside the bio */
+.tags-row {
+  display: grid;
+  gap: 1.75rem;
+  padding-top: .35rem;
+}
+.interests ul,
+.methods ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.interests li,
+.methods li {
+  padding: .25rem .75rem;
+  background: #fff;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  font-size: .88rem;
+  line-height: 1.4;
+}
+/* Methods: soft rounded squares with a light turquoise fill, to set them apart from the round interest bubbles */
+.methods li {
+  background: #d6efec;
+  border-color: #d6efec;
+  border-radius: 8px;
+}
+
+/* Contact (under the photo) */
+
+.contact { scroll-margin-top: 1.5rem; }
+
+/* Contact sits at the bottom of the left column, level with the end of the right column */
+/* Contact details in a simple white box under the photo */
+.contact {
+  align-self: start;
+  position: relative;
+  background: #fff;
+  border-radius: 6px;
+  padding: 1rem 1.25rem 1.1rem;
+}
+/* Profile icons sit on the same line as the Contact heading */
+.contact .profiles { position: absolute; top: .95rem; right: 1.25rem; margin: 0; }
+.contact p { margin: 0; }
+.contact-name { font-weight: 400; }
+.contact-email { font-size: 1rem; }
+.contact-place { color: var(--muted); font-size: .95rem; }
+
+.profiles {
+  list-style: none;
+  margin: .8rem 0 0;
+  padding: 0;
+  display: flex;
+  gap: .7rem;
+}
+.profiles a { display: block; color: var(--link); transition: color .15s; }
+.profiles a:hover { color: var(--link-hover); }
+.profiles svg { display: block; width: 28px; height: 28px; }
+.profiles svg rect,
+.profiles svg path,
+.profiles svg circle { fill: currentColor; }
+.profiles svg .w { fill: #fff; }
+.profiles svg .ws { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; }
+.profiles svg text {
+  fill: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* Lately — rotating news under the contact block */
+
+
+.lately-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lately-items li { margin: 0 0 1rem; }
+.lately-tag {
+  display: block;
+  color: var(--link);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.lately-items a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: .93rem;
+  line-height: 1.45;
+  /* keep long titles to three lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lately-items a:hover { color: var(--link); text-decoration: underline; }
+.lately-meta { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
+
+/* With JavaScript: show one item at a time, stacked in the same spot */
+.lately.is-rotating .lately-items { display: grid; }
+.lately.is-rotating .lately-items li {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .6s ease, visibility .6s;
+}
+.lately.is-rotating .lately-items li.is-active { opacity: 1; visibility: visible; }
+
+.lately { position: relative; }
+.lately-dots {
+  position: absolute;
+  top: .45rem;
+  right: 0;
+  display: flex;
+  gap: .4rem;
+}
+.lately-dots button {
+  width: 18px;
+  height: 4px;
+  padding: 0;
+  border: 0;
+  background: #c9e6e3;
+  cursor: pointer;
+}
+.lately-dots button[aria-current="true"] { background: var(--accent); }
+.lately-dots button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lately.is-rotating .lately-items li { transition: none; }
+}
+
+/* Research page */
+
+.research-body { padding-top: 2.5rem; padding-bottom: 3rem; }
+.research-body p { max-width: 65ch; margin: 0 0 1.1rem; }
+
+/* Publications page */
+
+.page-head {
+  background: var(--soft);
+  padding: 3rem 0 2.5rem;
+}
+.page-head h1 {
+  margin: 0 0 .4rem;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.page-head p { margin: 0; color: var(--muted); }
+
+.pubs-wrap { padding-top: 2.5rem; padding-bottom: 3rem; }
+
+.pub-group + .pub-group { margin-top: 2.25rem; }
+.pub-group h2 {
+  margin: 0 0 .9rem;
+  padding-bottom: .4rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* CV-style reference list: plain citations with a hanging indent */
+.cv-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 52rem;
+}
+.cv-list li {
+  margin: 0 0 .85rem;
+  padding-left: 2rem;
+  text-indent: -2rem;
+  line-height: 1.6;
+}
+.cv-list strong { font-weight: 700; }
+.cv-list a { overflow-wrap: anywhere; word-break: normal; }
+@media (max-width: 560px) {
+  .cv-list li { padding-left: 1.25rem; text-indent: -1.25rem; }
+}
+
+.pub-note { margin: 1.75rem 0 0; color: var(--muted); font-size: .9rem; }
+
+/* Keep the header on one line on phones */
+.site-name { white-space: nowrap; }
+@media (max-width: 480px) {
+  .header-inner { gap: .75rem; }
+  .site-name { font-size: 1.05rem; gap: .45rem; }
+  .mark { width: 36px; height: 17px; }
+  .site-header nav { gap: 1rem; }
+  .site-header nav a { font-size: .9rem; }
+}
+
+/* Footer */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem 0 2rem;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+/* Medium screens: not enough room for three columns, so the tags go under the bio */
+@media (max-width: 1000px) {
+  .intro {
+    grid-template-columns: 1fr;
+    grid-template-areas: "head" "bio" "tags";
+  }
+  .tags-row {
+    grid-template-columns: 1.4fr 1fr;
+    margin-top: 2rem;
+    padding-top: 0;
+  }
+}
+
+/* Small screens */
+
+@media (max-width: 760px) {
+  .welcome { padding: 2.5rem 0 3rem; }
+  .welcome-inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas: "photo" "intro" "contact" "lately";
+  }
+  /* Contact details in a simple white box under the photo */
+.contact {
+  align-self: start;
+  position: relative;
+  background: #fff;
+  border-radius: 6px;
+  padding: 1rem 1.25rem 1.1rem;
+}
+/* Profile icons sit on the same line as the Contact heading */
+.contact .profiles { position: absolute; top: .95rem; right: 1.25rem; margin: 0; }
+  .tags-row { grid-template-columns: 1fr; gap: 1.75rem; }
+
+  .photo { max-width: 260px; }
+}
+
