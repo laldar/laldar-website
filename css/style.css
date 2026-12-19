@@ -3,14 +3,17 @@
 
 :root {
   --bg:      #ffffff;
-  --soft:    #eaf7f6;   /* pale aqua — welcome band */
-  --text:    #263032;
-  --muted:   #5a6869;
-  --line:    #d5ebe9;
-  --link:    #0a7f7a;   /* deep turquoise — readable for text */
-  --accent:  #14b8ae;   /* bright turquoise — logo, underline */
-  --accent-mid: #8adbd6; /* half-strength turquoise — middle logo circle */
-  --link-hover: #075e5a;
+  --soft:    #f2f1ea;   /* warm off-white — welcome band */
+  --text:    #2c2f2a;
+  --muted:   #5e645b;
+  --line:    #e0ddd2;
+  --link:    #4f6f53;   /* deep sage — readable for text */
+  --accent:  #c9a46c;   /* sand — logo, underlines */
+  --accent-mid: #a9c2a4; /* soft sage — middle logo circle */
+  --tint:    #e4e9dc;   /* pale sage — method tags */
+  --divider: #dcd8cb;   /* gentle dividers */
+  --lens:    #1f1f1f;   /* logo magnifying glass */
+  --link-hover: #3a5440;
 
   --font: Cambria, Caladea, Georgia, "Times New Roman", serif;
   --sans: "Nunito Sans", Arial, Helvetica, sans-serif;
@@ -75,11 +78,10 @@ h1, h2, h3,
 }
 
 /* Two overlapping circles — two groups, one shared space */
-.mark { width: 44px; height: 21px; overflow: visible; }
-.mark circle { stroke-width: 1.6; }
-.mark .c1 { fill: none; stroke: var(--text); }
-.mark .c2 { fill: var(--accent-mid); stroke: none; mix-blend-mode: multiply; }
-.mark .c3 { fill: var(--accent); stroke: none; mix-blend-mode: multiply; }
+.mark { width: 46px; height: 23px; overflow: visible; }
+.mark .c1 { fill: var(--accent); mix-blend-mode: multiply; }
+.mark .c2 { fill: var(--accent-mid); mix-blend-mode: multiply; }
+.mark .lens { fill: none; stroke: var(--lens); stroke-width: 2.2; stroke-linecap: round; }
 .site-header nav { display: flex; gap: 1.75rem; }
 .site-header nav a {
   color: var(--muted);
@@ -106,7 +108,7 @@ h1, h2, h3,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 50%;
+  object-position: center 57%;
 }
 
 /* Welcome */
@@ -156,7 +158,7 @@ h1, h2, h3,
   /* gentle divider under "Hi, I'm Lee." and the title lines */
   padding-bottom: 1.25rem;
   margin-bottom: 1.6rem;
-  border-bottom: 1px solid #c9e6e3;
+  border-bottom: 1px solid var(--divider);
 }
 .intro-head .role { margin-bottom: 0 !important; }
 .intro .bio  { grid-area: bio; }
@@ -187,7 +189,7 @@ h1, h2, h3,
   margin: 0 0 .75rem;
   font-size: 1.05rem;
   font-weight: 700;
-  /* same turquoise underline as the active tab in the menu */
+  /* same sand underline as the active tab in the menu */
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
@@ -219,10 +221,10 @@ h1, h2, h3,
   font-size: .88rem;
   line-height: 1.4;
 }
-/* Methods: soft rounded squares with a light turquoise fill, to set them apart from the round interest bubbles */
+/* Methods: soft rounded squares with a light sage fill, to set them apart from the round interest bubbles */
 .methods li {
-  background: #d6efec;
-  border-color: #d6efec;
+  background: var(--tint);
+  border-color: var(--tint);
   border-radius: 8px;
 }
 
@@ -323,7 +325,7 @@ h1, h2, h3,
   height: 4px;
   padding: 0;
   border: 0;
-  background: #c9e6e3;
+  background: var(--divider);
   cursor: pointer;
 }
 .lately-dots button[aria-current="true"] { background: var(--accent); }
@@ -409,7 +411,7 @@ h1, h2, h3,
 @media (max-width: 480px) {
   .header-inner { gap: .75rem; }
   .site-name { font-size: 1.05rem; gap: .45rem; }
-  .mark { width: 36px; height: 17px; }
+  .mark { width: 38px; height: 19px; }
   .site-header nav { gap: 1rem; }
   .site-header nav a { font-size: .9rem; }
 }
@@ -501,7 +503,7 @@ h1, h2, h3,
   .intro .role { font-size: .92rem; line-height: 1.4; }
   .bio {
     padding-top: 1.5rem;
-    border-top: 1px solid #c9e6e3;
+    border-top: 1px solid var(--divider);
   }
   .tags-row { margin-top: 0; }
   .photo {
