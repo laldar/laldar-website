@@ -479,6 +479,36 @@ h1, h2, h3,
   .side-row { grid-template-columns: 1fr; row-gap: .9rem; }
   .footer-contact .profiles { margin-left: 0; }
 
-  .photo { max-width: 260px; }
+  /* Small photo beside the name, then everything else full width */
+  .welcome-inner {
+    grid-template-columns: 108px minmax(0, 1fr);
+    grid-template-areas:
+      "photo   head"
+      "bio     bio"
+      "tags    tags"
+      "contact contact"
+      "lately  lately";
+    column-gap: 1.1rem;
+  }
+  .intro { display: contents; }
+  .intro-head {
+    align-self: center;
+    margin: 0;
+    padding: 0;
+    border-bottom: 0;
+  }
+  .intro h1 { font-size: 1.75rem; margin-bottom: .35rem; }
+  .intro .role { font-size: .92rem; line-height: 1.4; }
+  .bio {
+    padding-top: 1.5rem;
+    border-top: 1px solid #c9e6e3;
+  }
+  .tags-row { margin-top: 0; }
+  .photo {
+    max-width: none;
+    aspect-ratio: 4 / 5;
+    object-position: center 20%;
+    border-radius: 4px;
+  }
 }
 
